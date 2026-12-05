@@ -72,12 +72,13 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        // Producto líder por unidades vendidas en todo el historial completado.
+        // Producto líder entre los productos activos y los pedidos completados.
         $productoMasVendido = DB::table('productos')
             ->join('detalles_pedidos', 'productos.id', '=', 'detalles_pedidos.producto_id')
             ->join('pedidos', 'detalles_pedidos.pedido_id', '=', 'pedidos.id')
             ->selectRaw('productos.id, productos.nombre, productos.imagen, SUM(detalles_pedidos.cantidad) as cantidad')
             ->where('pedidos.estado', 'Completado')
+            ->where('productos.estado', 'activo')
             ->groupBy('productos.id', 'productos.nombre', 'productos.imagen')
             ->orderByDesc('cantidad')
             ->orderBy('productos.id')

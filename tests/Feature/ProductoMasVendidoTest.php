@@ -47,10 +47,12 @@ class ProductoMasVendidoTest extends TestCase
         $categoria = Categoria::create(['nombre' => 'Queques', 'slug' => 'queques']);
         $zanahoria = Producto::create(['categoria_id' => $categoria->id, 'nombre' => 'Queque de zanahoria', 'precio_venta' => 30, 'costo_produccion' => 10, 'imagen' => 'productos/zanahoria.jpg']);
         $chocolate = Producto::create(['categoria_id' => $categoria->id, 'nombre' => 'Queque de chocolate', 'precio_venta' => 30, 'costo_produccion' => 10]);
+        $vainillaInactiva = Producto::create(['categoria_id' => $categoria->id, 'nombre' => 'Queque de vainilla', 'precio_venta' => 30, 'costo_produccion' => 10, 'estado' => 'inactivo']);
 
         $this->venta($cliente, $zanahoria, 'Completado', 2);
         $this->venta($cliente, $zanahoria, 'Completado', 3);
         $this->venta($cliente, $chocolate, 'Completado', 4);
+        $this->venta($cliente, $vainillaInactiva, 'Completado', 20);
         $this->venta($cliente, $chocolate, 'Pendiente', 20);
         $this->venta($cliente, $chocolate, 'Cancelado', 30);
 
