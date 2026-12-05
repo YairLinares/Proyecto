@@ -1,0 +1,138 @@
+﻿Evidencia de ejecución automatizada
+Fecha local: 24/11/2026
+Directorio del proyecto: C:\xampp\htdocs\Proyecto
+Comando: php artisan test
+Configuración: DB_CONNECTION=sqlite; DB_DATABASE=:memory: (phpunit.xml)
+Alcance: suite automatizada; no sustituye pruebas manuales de CU01-CU15 ni validación MySQL
+
+
+   PASS  Tests\Feature\AgendaPreparacionTest
+  ✓ agenda agrupa por preparacion y excluye pedidos cerrados sin modificar datos                                 1.10s  
+  ✓ filtros y paginacion conservan el periodo                                                                    0.27s  
+  ✓ agenda requiere autenticacion y muestra estado vacio                                                         0.08s  
+  ✓ advierte faltantes y el inicio desde la agenda reutiliza el consumo existente                                0.19s  
+
+   PASS  Tests\Feature\AutenticacionUsuarioTest
+  ✓ usuario puede iniciar sesion sin recordatorio persistente                                                    0.07s  
+  ✓ registro publico no esta disponible y el administrador crea empleados                                        0.07s  
+  ✓ registro de empleado exige celular de ocho digitos y ciudad                                                  0.04s  
+  ✓ errores del registro se muestran en espanol                                                                  0.05s  
+  ✓ el perfil no permite cambiar el cargo                                                                        0.05s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a successful response                                                                0.04s  
+
+   PASS  Tests\Feature\ExclusiveAdminSessionTest
+  ✓ first admin can login and logout releases access                                                             0.05s  
+  ✓ second admin is blocked without displacing first                                                             0.04s  
+  ✓ same account cannot login from another session                                                               0.03s  
+  ✓ reservation remains exclusive until one minute of inactivity                                                 0.04s  
+  ✓ employee can login while admin is active                                                                     0.04s  
+  ✓ inactive reservation can be replaced and old session is blocked                                              0.04s  
+
+   PASS  Tests\Feature\ExclusiveEmployeeSessionTest
+  ✓ first employee can login and logout releases access                                                          0.05s  
+  ✓ abandoned slot expires after one minute                                                                      0.03s  
+  ✓ missing database session does not block login                                                                0.04s  
+  ✓ login in progress keeps its slot before session is saved                                                     0.03s  
+  ✓ second employee is blocked without displacing first                                                          0.03s  
+  ✓ same account cannot login from another session                                                               0.04s  
+  ✓ admin can login while employee is active                                                                     0.04s  
+  ✓ inactive reservation can be replaced and old session is blocked                                              0.04s  
+
+   PASS  Tests\Feature\FechaPreparacionPedidoTest
+  ✓ no reserva insumos que vencen antes de preparar                                                              0.07s  
+  ✓ reserva solo si alcanza el stock vigente en la fecha y no lo duplica                                         0.07s  
+  ✓ reprogramar a una fecha sin insumos vigentes conserva reserva y fecha                                        0.06s  
+  ✓ fecha de preparacion debe estar entre hoy y la entrega                                                       0.06s  
+  ✓ empleado ve advertencia si un lote reservado deja de servir                                                  0.08s  
+  ✓ reprogramar conserva la reserva propia y permite un lote sin vencimiento                                     0.08s  
+  ✓ formulario anterior sin fecha usa la entrega y comprueba vencimientos                                        0.06s  
+
+   WARN  Tests\Feature\ImagenProductoTest
+  ✓ usa original si no hay copia y no muestra archivos ausentes                                                  0.05s  
+  - version ligera conserva original y limita dimensiones → La generación de WebP requiere GD.                   0.05s  
+  ✓ eliminar imagen retira original y copia                                                                      0.04s  
+
+   PASS  Tests\Feature\IntegridadRegistrosTest
+  ✓ cliente sin direccion y estado vacio no provoca error                                                        0.06s  
+  ✓ sabores con nombres que generan el mismo slug se pueden guardar                                              0.08s  
+  ✓ alta y edicion de producto conservan receta y costo                                                          0.06s  
+  ✓ error al guardar producto revierte el registro                                                               0.04s  
+  ✓ insumo con historial no permite cambiar unidad                                                               0.04s  
+  ✓ numeros fuera de precision o capacidad se rechazan sin modificar stock                                       0.06s  
+  ✓ no se admiten recetas que se redondean a cero                                                                0.05s  
+  ✓ pedido con importes excesivos no deja registros ni reservas                                                  0.08s  
+  ✓ busqueda de pedidos respeta el filtro de estado                                                              0.05s  
+  ✓ ventas rechaza fechas invalidas y rangos invertidos                                                          0.04s  
+  ✓ compras del cliente se calculan con pedidos completados                                                      0.12s  
+  ✓ todas las pantallas de registro y consulta cargan con datos                                                  0.52s  
+  ✓ fallo al editar producto conserva receta precio y foto anterior                                              0.11s  
+  ✓ importe invalido al editar no inicia produccion ni consume stock                                             0.07s  
+  ✓ busquedas con formato incorrecto muestran validacion                                                         0.06s  
+  ✓ nombre completo demasiado largo no rompe el registro de empleado                                             0.04s  
+  ✓ entrada que desborda el stock se revierte                                                                    0.04s  
+  ✓ editar importes recalcula el total y conserva importes omitidos                                              0.07s  
+
+   PASS  Tests\Feature\LotesInsumoTest
+  ✓ consumo prioriza vencimiento y excluye vencidos                                                              0.09s  
+  ✓ salida insuficiente no modifica stock ni historial                                                           0.03s  
+  ✓ devolucion restaura lotes originales y merma retira vencidos                                                 0.05s  
+  ✓ no permite retirar lote de otro insumo                                                                       0.11s  
+  ✓ pantallas y actualizacion de fecha                                                                           0.14s  
+  ✓ crear y editar insumo regresa al listado con confirmacion                                                    0.10s  
+  ✓ carga de ejemplo conserva stock previo y no se duplica                                                       0.10s  
+  ✓ administrador recibe alertas de lotes por vencer y vencidos                                                  0.11s  
+  ✓ migracion conserva stock preexistente                                                                        0.04s  
+  ✓ ajustes mantienen stock y lotes consistentes                                                                 0.04s  
+
+   PASS  Tests\Feature\NotificacionesPedidosTest
+  ✓ al cambiar de dia oculta avisos cerrados y conserva pedidos pendientes                                       0.07s  
+
+   PASS  Tests\Feature\PedidosRecientesTest
+  ✓ muestra entregas del mes y atrasados activos conservando el historial                                        0.11s  
+  ✓ al cambiar de mes oculta completados y mantiene atrasados                                                    0.06s  
+
+   PASS  Tests\Feature\PermisosUsuariosTest
+  ✓ empleado no puede abrir secciones administrativas                                                            0.05s  
+  ✓ administrador puede abrir secciones administrativas                                                          0.09s  
+  ✓ empleado puede abrir secciones operativas sin menu administrativo                                            0.07s  
+  ✓ empleado consulta su perfil pero no puede editar sus datos                                                   0.07s  
+  ✓ visitante necesita iniciar sesion                                                                            0.07s  
+  ✓ administrador ve empleados en administracion y no en dashboard                                               0.14s  
+  ✓ solo administrador puede eliminar cuentas de empleados                                                       0.17s  
+
+   PASS  Tests\Feature\ProduccionPedidoTest
+  ✓ editar muestra la fecha de entrega guardada                                                                  0.08s  
+  ✓ editar pedido rechaza telefono con texto y acepta solo numeros                                               0.11s  
+  ✓ reserva sin consumir y consume al iniciar                                                                    0.29s  
+  ✓ cancelar pendiente libera reserva y cancelar producido no reintegra                                          0.11s  
+  ✓ movimiento manual no puede gastar reserva                                                                    0.10s  
+  ✓ vencimiento posterior bloquea produccion sin perder reserva                                                  0.08s  
+  ✓ pedido anterior no se descontara dos veces                                                                   0.08s  
+  ✓ no acepta dos reservas que superen el stock                                                                  0.10s  
+  ✓ pedido con consumo no se puede eliminar y pendiente si                                                       0.10s  
+  ✓ no se puede completar antes de iniciar preparacion                                                           0.07s  
+
+   PASS  Tests\Feature\ProductoMasVendidoTest
+  ✓ muestra foto y unidades del lider sin contar pedidos pendientes o cancelados                                 0.10s  
+  ✓ sin ventas completadas no inventa un producto ganador                                                        0.05s  
+
+   PASS  Tests\Feature\PublicTunnelTest
+  ✓ login form and logo use public url when host is localhost                                                    0.04s  
+  ✓ successful login redirects to public dashboard                                                               0.04s  
+  ✓ acceso local no envia formularios ni recursos al tunel                                                       0.03s  
+  ✓ login local redirige al dashboard local                                                                      0.04s  
+  ✓ host reenviado desconocido no modifica el destino                                                            0.03s  
+  ✓ host publico directo usa https                                                                               0.03s  
+
+   PASS  Tests\Feature\ReporteTest
+  ✓ administrador ve solo ventas del periodo y descarga el mismo filtro                                          0.08s  
+  ✓ empleado no puede ver ni descargar reportes                                                                  0.04s  
+  ✓ rechaza rango de fechas invertido                                                                            0.04s  
+
+  Tests:    1 skipped, 92 passed (687 assertions)
+  Duration: 8.53s
+
+
+Código de salida: 0

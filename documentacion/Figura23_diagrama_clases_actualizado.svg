@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2800" height="1600" viewBox="0 0 2800 1600" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de clases del sistema web Delicias Dulces</title>
+  <desc id="desc">Clases Eloquent y asociaciones del sistema, con multiplicidades verificadas contra los modelos y migraciones.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #171717; }
+      .title { font-size: 38px; font-weight: 700; letter-spacing: .4px; }
+      .subtitle { font-size: 25px; font-weight: 600; }
+      .class-box { fill: #fff; stroke: #171717; stroke-width: 3; }
+      .class-head { fill: #f2f2f2; stroke: #171717; stroke-width: 3; }
+      .class-name { font-size: 29px; font-weight: 700; }
+      .attr { font-size: 25px; }
+      .line { fill: none; stroke: #171717; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+      .mult { font-size: 23px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 8px; stroke-linejoin: round; }
+      .rel { font-size: 21px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 10px; stroke-linejoin: round; }
+      .note { font-size: 19px; fill: #444; }
+      .divider { stroke: #171717; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="2800" height="1600" fill="#fff"/>
+  <text class="title" x="1400" y="52" text-anchor="middle">DIAGRAMA DE CLASES</text>
+  <text class="subtitle" x="1400" y="88" text-anchor="middle">SISTEMA WEB DELICIAS DULCES</text>
+
+  <!-- Asociaciones detrás de las clases -->
+  <g class="line">
+    <!-- User registra pedidos: pedido.usuario_id es nullable -->
+    <path d="M400 185 H430 V108 H900 V205 H940"/>
+    <!-- Cliente solicita pedidos -->
+    <path d="M850 258 H940"/>
+    <!-- Pedido contiene detalles -->
+    <path d="M1340 250 H1430"/>
+    <!-- Detalle corresponde a un producto -->
+    <path d="M1780 250 H1870"/>
+    <!-- Categoría clasifica productos -->
+    <path d="M2250 250 H2350"/>
+    <!-- Producto usa insumos mediante insumo_producto -->
+    <path d="M2135 430 V650"/>
+    <!-- Pedido tiene pagos -->
+    <path d="M1080 495 V650"/>
+    <!-- Pedido puede generar reservas -->
+    <path d="M1340 405 H1380 V575 H1605 V650"/>
+    <!-- Reserva corresponde a un insumo -->
+    <path d="M1790 755 H1870"/>
+    <!-- Insumo tiene lotes -->
+    <path d="M2250 755 H2350"/>
+    <!-- Insumo registra movimientos -->
+    <path d="M2050 870 V1120"/>
+    <!-- Un movimiento puede referirse a un pedido (nullable) -->
+    <path d="M1340 450 H1370 V1000 H1810 V1120"/>
+    <!-- Usuario responsable del movimiento (nullable) -->
+    <path d="M245 390 V1490 H1750 V1350"/>
+    <!-- Movimiento y lote se vinculan mediante lote_movimiento -->
+    <path d="M2520 855 L2560 1120"/>
+    <!-- Autorreferencia: movimiento de origen y movimientos derivados -->
+    <path d="M2330 1120 V1060 H2480 V1120"/>
+  </g>
+
+  <!-- Clases -->
+  <g>
+    <g transform="translate(80 150)">
+      <rect class="class-box" width="330" height="240"/><rect class="class-head" width="330" height="54"/>
+      <text class="class-name" x="165" y="37" text-anchor="middle">User</text>
+      <text class="attr" x="20" y="88">id</text><text class="attr" x="20" y="116">username</text>
+      <text class="attr" x="20" y="144">nombre, apellido</text><text class="attr" x="20" y="172">telefono, ciudad</text>
+      <text class="attr" x="20" y="200">cargo, email</text>
+    </g>
+    <g transform="translate(500 150)">
+      <rect class="class-box" width="350" height="200"/><rect class="class-head" width="350" height="54"/>
+      <text class="class-name" x="175" y="37" text-anchor="middle">Cliente</text>
+      <text class="attr" x="20" y="90">id</text><text class="attr" x="20" y="120">nombre_completo</text>
+      <text class="attr" x="20" y="150">telefono_principal</text><text class="attr" x="20" y="180">telefono_alternativo, direccion</text>
+    </g>
+    <g transform="translate(940 150)">
+      <rect class="class-box" width="400" height="345"/><rect class="class-head" width="400" height="54"/>
+      <text class="class-name" x="200" y="37" text-anchor="middle">Pedido</text>
+      <text class="attr" x="20" y="90">id, numero_pedido</text><text class="attr" x="20" y="120">cliente_id, usuario_id</text>
+      <text class="attr" x="20" y="150">tipo_pedido, prioridad</text><text class="attr" x="20" y="180">fecha_pedido, fecha_entrega</text>
+      <text class="attr" x="20" y="210">fecha_preparacion</text><text class="attr" x="20" y="240">subtotal, descuento, costo_envio</text>
+      <text class="attr" x="20" y="270">anticipo_recibido, total</text><text class="attr" x="20" y="300">metodo_pago, estado</text>
+    </g>
+    <g transform="translate(1430 150)">
+      <rect class="class-box" width="350" height="235"/><rect class="class-head" width="350" height="54"/>
+      <text class="class-name" x="175" y="37" text-anchor="middle">DetallePedido</text>
+      <text class="attr" x="20" y="90">id</text><text class="attr" x="20" y="120">pedido_id, producto_id</text>
+      <text class="attr" x="20" y="150">cantidad</text><text class="attr" x="20" y="180">precio_unitario</text>
+      <text class="attr" x="20" y="210">subtotal</text>
+    </g>
+    <g transform="translate(1870 150)">
+      <rect class="class-box" width="380" height="280"/><rect class="class-head" width="380" height="54"/>
+      <text class="class-name" x="190" y="37" text-anchor="middle">Producto</text>
+      <text class="attr" x="20" y="90">id, categoria_id</text><text class="attr" x="20" y="120">nombre, descripcion</text>
+      <text class="attr" x="20" y="150">precio_venta, costo_produccion</text><text class="attr" x="20" y="180">imagen</text>
+      <text class="attr" x="20" y="210">stock_disponible, stock_minimo</text><text class="attr" x="20" y="240">tiempo_preparacion_dias, estado</text>
+    </g>
+    <g transform="translate(2350 150)">
+      <rect class="class-box" width="340" height="200"/><rect class="class-head" width="340" height="54"/>
+      <text class="class-name" x="170" y="37" text-anchor="middle">Categoria</text>
+      <text class="attr" x="20" y="90">id</text><text class="attr" x="20" y="120">nombre</text>
+      <text class="attr" x="20" y="150">slug, descripcion</text>
+    </g>
+    <g transform="translate(940 650)">
+      <rect class="class-box" width="350" height="205"/><rect class="class-head" width="350" height="54"/>
+      <text class="class-name" x="175" y="37" text-anchor="middle">Pago</text>
+      <text class="attr" x="20" y="90">id, pedido_id</text><text class="attr" x="20" y="120">monto, metodo_pago</text>
+      <text class="attr" x="20" y="150">fecha_pago</text><text class="attr" x="20" y="180">referencia, observacion</text>
+    </g>
+    <g transform="translate(1430 650)">
+      <rect class="class-box" width="360" height="205"/><rect class="class-head" width="360" height="54"/>
+      <text class="class-name" x="180" y="37" text-anchor="middle">ReservaInsumo</text>
+      <text class="attr" x="20" y="90">id</text><text class="attr" x="20" y="120">pedido_id, insumo_id</text>
+      <text class="attr" x="20" y="150">cantidad</text><text class="note" x="20" y="184">Modelo persistente del sistema</text>
+    </g>
+    <g transform="translate(1870 650)">
+      <rect class="class-box" width="380" height="220"/><rect class="class-head" width="380" height="54"/>
+      <text class="class-name" x="190" y="37" text-anchor="middle">Insumo</text>
+      <text class="attr" x="20" y="90">id</text><text class="attr" x="20" y="120">nombre, descripcion, unidad</text>
+      <text class="attr" x="20" y="150">stock_actual, stock_minimo</text><text class="attr" x="20" y="180">precio_unitario, estado</text>
+    </g>
+    <g transform="translate(2350 650)">
+      <rect class="class-box" width="340" height="205"/><rect class="class-head" width="340" height="54"/>
+      <text class="class-name" x="170" y="37" text-anchor="middle">LoteInsumo</text>
+      <text class="attr" x="20" y="90">id, insumo_id</text><text class="attr" x="20" y="120">codigo</text>
+      <text class="attr" x="20" y="150">fecha_vencimiento</text><text class="attr" x="20" y="180">cantidad</text>
+    </g>
+    <g transform="translate(1750 1120)">
+      <rect class="class-box" width="800" height="330"/><rect class="class-head" width="800" height="54"/>
+      <text class="class-name" x="400" y="37" text-anchor="middle">MovimientoInsumo</text>
+      <text class="attr" x="24" y="95">id, insumo_id, pedido_id, usuario_id</text><text class="attr" x="24" y="130">tipo, cantidad, motivo</text>
+      <text class="attr" x="24" y="165">stock_anterior, stock_posterior</text><text class="attr" x="24" y="200">movimiento_origen_id, revertido_at</text>
+      <text class="note" x="24" y="260">insumo_producto y lote_movimiento se muestran como asociaciones, no como clases.</text>
+    </g>
+  </g>
+
+  <!-- Etiquetas y multiplicidades en primer plano para conservar su legibilidad -->
+  <g>
+    <text class="rel" x="660" y="99" text-anchor="middle">registra</text>
+    <text class="mult" x="425" y="178" text-anchor="middle">0..1</text><text class="mult" x="920" y="198" text-anchor="middle">0..*</text>
+
+    <text class="rel" x="895" y="238" text-anchor="middle">solicita</text>
+    <text class="mult" x="830" y="277" text-anchor="middle">1</text><text class="mult" x="920" y="277" text-anchor="middle">0..*</text>
+
+    <text class="rel" x="1385" y="238" text-anchor="middle">contiene</text>
+    <text class="mult" x="1350" y="277" text-anchor="middle">1</text><text class="mult" x="1410" y="277" text-anchor="middle">0..*</text>
+
+    <text class="rel" x="1825" y="238" text-anchor="middle">producto</text>
+    <text class="mult" x="1795" y="277" text-anchor="middle">0..*</text><text class="mult" x="1850" y="277" text-anchor="middle">1</text>
+
+    <text class="rel" x="2300" y="238" text-anchor="middle">clasifica</text>
+    <text class="mult" x="2265" y="277" text-anchor="middle">0..*</text><text class="mult" x="2330" y="277" text-anchor="middle">1</text>
+
+    <text class="mult" x="2110" y="454" text-anchor="middle">0..*</text><text class="mult" x="2110" y="642" text-anchor="middle">0..*</text>
+    <text class="rel" x="2185" y="520">insumo_producto</text><text class="rel" x="2185" y="548">cantidad_necesaria</text>
+
+    <text class="mult" x="1060" y="525" text-anchor="middle">1</text><text class="mult" x="1060" y="644" text-anchor="middle">0..*</text>
+    <text class="rel" x="1100" y="578">pagos</text>
+
+    <text class="mult" x="1320" y="428" text-anchor="middle">1</text><text class="mult" x="1605" y="644" text-anchor="middle">0..*</text>
+    <text class="rel" x="1510" y="560" text-anchor="middle">reservas</text>
+
+    <text class="rel" x="1830" y="738" text-anchor="middle">requiere</text>
+    <text class="mult" x="1805" y="785" text-anchor="middle">0..*</text><text class="mult" x="1845" y="785" text-anchor="middle">1</text>
+
+    <text class="rel" x="2300" y="738" text-anchor="middle">tiene lotes</text>
+    <text class="mult" x="2265" y="785" text-anchor="middle">1</text><text class="mult" x="2335" y="785" text-anchor="middle">0..*</text>
+
+    <text class="mult" x="2075" y="895" text-anchor="middle">1</text><text class="mult" x="2075" y="1110" text-anchor="middle">0..*</text>
+    <text class="rel" x="2115" y="1010">registra</text>
+
+    <text class="mult" x="1370" y="474" text-anchor="middle">0..1</text><text class="mult" x="1810" y="1110" text-anchor="middle">0..*</text>
+    <text class="rel" x="1590" y="985" text-anchor="middle">movimientos del pedido</text>
+
+    <text class="mult" x="265" y="418" text-anchor="middle">0..1</text><text class="mult" x="1740" y="1344" text-anchor="middle">0..*</text>
+    <text class="rel" x="900" y="1480" text-anchor="middle">responsable</text>
+
+    <text class="mult" x="2535" y="878" text-anchor="middle">0..*</text><text class="mult" x="2560" y="1110" text-anchor="middle">0..*</text>
+    <text class="rel" x="2580" y="962" text-anchor="middle">lote_movimiento</text><text class="rel" x="2580" y="989" text-anchor="middle">cantidad</text>
+
+    <text class="rel" x="2405" y="1045" text-anchor="middle">origen / derivados</text>
+    <text class="mult" x="2325" y="1108" text-anchor="middle">0..1</text><text class="mult" x="2480" y="1108" text-anchor="middle">0..*</text>
+  </g>
+</svg>
