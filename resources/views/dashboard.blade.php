@@ -144,7 +144,7 @@
                 @if($productoMasVendido)
                     <div class="bestseller-product">
                         <div class="bestseller-photo">
-                            @php($fotoProducto = \App\Services\ImagenProducto::url($productoMasVendido->imagen))
+                            @php($fotoProducto = $productoMasVendido->imagen_url)
                             @if($fotoProducto)
                                 <img src="{{ $fotoProducto }}" alt="{{ $productoMasVendido->nombre }}" width="100" height="85" decoding="async">
                             @else

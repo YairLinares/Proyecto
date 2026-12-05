@@ -23,7 +23,20 @@ class Producto extends Model
 
     public function getImagenUrlAttribute(): ?string
     {
-        return ImagenProducto::url($this->imagen);
+        $imagenGuardada = ImagenProducto::url($this->imagen);
+        if ($imagenGuardada) {
+            return $imagenGuardada;
+        }
+
+        $nombre = mb_strtolower($this->nombre ?? '');
+        if (str_contains($nombre, 'zanahoria')) {
+            return asset('images/Zanahoria.png');
+        }
+        if (str_contains($nombre, 'chocolate')) {
+            return asset('images/Chocolate.png');
+        }
+
+        return null;
     }
 
     public function categoria()
