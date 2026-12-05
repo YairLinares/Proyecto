@@ -27,9 +27,8 @@ class ImagenProducto
 
     public static function urlParaProducto(?string $ruta, ?string $nombre): ?string
     {
-        $imagenGuardada = self::url($ruta);
-        if ($imagenGuardada) {
-            return $imagenGuardada;
+        if ($ruta) {
+            return self::url($ruta);
         }
 
         $nombre = mb_strtolower($nombre ?? '');
