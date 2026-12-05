@@ -329,7 +329,7 @@
         <!-- Sidebar -->
         <aside class="sidebar" id="appSidebar">
             <div class="sidebar-logo">
-                <img src="{{ asset('images/logo-delicias-dulces.webp') }}" alt="Logo de Delicias Dulces" width="132" height="132">
+                <img src="{{ asset('images/Delicias_Dulces_logo.png') }}" alt="Logo de Delicias Dulces" width="132" height="132">
                 <span class="sidebar-logo-name">Delicias Dulces</span>
                 <span class="sidebar-logo-tagline">♥ Repostería con amor ♥</span>
                 <button class="sidebar-toggle" type="button" aria-controls="appSidebar" aria-expanded="false" aria-label="Abrir menú" onclick="const open = this.closest('.sidebar').classList.toggle('sidebar-open'); this.setAttribute('aria-expanded', String(open)); this.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');"><i class="fas fa-bars" aria-hidden="true"></i></button>

@@ -21,7 +21,7 @@ class PublicTunnelTest extends TestCase
         $this->withHeader('X-Forwarded-Host', 'example.devtunnels.ms')->get('http://localhost:8000/login')
             ->assertOk()
             ->assertSee('action="https://example.devtunnels.ms/login"', false)
-            ->assertSee('src="https://example.devtunnels.ms/images/logo-delicias-dulces.webp"', false)
+            ->assertSee('src="https://example.devtunnels.ms/images/Delicias_Dulces_logo.png"', false)
             ->assertDontSee('http://localhost:8000', false);
     }
 
@@ -39,7 +39,7 @@ class PublicTunnelTest extends TestCase
     {
         $this->get('http://localhost:8000/login')->assertOk()
             ->assertSee('action="http://localhost:8000/login"', false)
-            ->assertSee('src="http://localhost:8000/images/logo-delicias-dulces.webp"', false)
+            ->assertSee('src="http://localhost:8000/images/Delicias_Dulces_logo.png"', false)
             ->assertDontSee('example.devtunnels.ms');
     }
 
