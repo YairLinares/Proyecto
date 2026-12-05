@@ -25,6 +25,24 @@ class ImagenProducto
         return $disco->exists($ruta) ? asset('storage/'.$ruta) : null;
     }
 
+    public static function urlParaProducto(?string $ruta, ?string $nombre): ?string
+    {
+        $imagenGuardada = self::url($ruta);
+        if ($imagenGuardada) {
+            return $imagenGuardada;
+        }
+
+        $nombre = mb_strtolower($nombre ?? '');
+        if (str_contains($nombre, 'zanahoria')) {
+            return asset('images/Zanahoria.png');
+        }
+        if (str_contains($nombre, 'chocolate')) {
+            return asset('images/Chocolate.png');
+        }
+
+        return null;
+    }
+
     public static function optimizar(string $ruta): bool
     {
         if (! function_exists('imagewebp')) {
