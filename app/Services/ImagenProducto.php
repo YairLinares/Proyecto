@@ -39,7 +39,7 @@ class ImagenProducto
             return asset('images/Chocolate.png');
         }
 
-        return null;
+        return asset('images/ilustraciones/queque-entero.webp');
     }
 
     public static function optimizar(string $ruta): bool

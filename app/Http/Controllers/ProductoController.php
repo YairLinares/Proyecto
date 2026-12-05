@@ -28,7 +28,7 @@ class ProductoController extends Controller
         $search = $request->get('search');
         $categoria = $request->get('categoria');
 
-        $query = Producto::with('categoria')->withCount('insumos');
+        $query = Producto::with('categoria')->withCount('insumos')->where('estado', 'activo');
 
         if ($search) {
             $query->where('nombre', 'like', "%$search%");
@@ -39,7 +39,7 @@ class ProductoController extends Controller
         }
 
         $productos = $query->paginate(10);
-        $categorias = Categoria::all();
+        $categorias = Categoria::whereHas('productos', fn ($productos) => $productos->where('estado', 'activo'))->get();
 
         return view('productos.index', compact('productos', 'categorias', 'search', 'categoria'));
     }

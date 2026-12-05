@@ -18,6 +18,14 @@ class ImagenProductoTest extends TestCase
         $this->assertNull(ImagenProducto::url(null));
     }
 
+    public function test_usa_ilustracion_de_queque_si_el_producto_no_tiene_foto_propia(): void
+    {
+        $this->assertSame(
+            asset('images/ilustraciones/queque-entero.webp'),
+            ImagenProducto::urlParaProducto(null, 'Queque clásico de Vainilla')
+        );
+    }
+
     public function test_version_ligera_conserva_original_y_limita_dimensiones(): void
     {
         if (! function_exists('imagewebp')) {

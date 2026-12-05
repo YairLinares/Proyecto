@@ -35,11 +35,14 @@ class DatosPruebaQuequesClasicosSeeder extends Seeder
 
     private const QUEQUES = [
         'Chocolate' => ['precio' => 65, 'extras' => ['Cacao en polvo' => 0.12]],
-        'Vainilla' => ['precio' => 48, 'extras' => ['Esencia de vainilla' => 10]],
-        'Naranja' => ['precio' => 50, 'extras' => ['Naranja' => 2]],
-        'Limón' => ['precio' => 50, 'extras' => ['Limón' => 2]],
         'Zanahoria' => ['precio' => 55, 'extras' => ['Zanahoria' => 0.40]],
-        'Coco' => ['precio' => 58, 'extras' => ['Coco rallado' => 0.15]],
+    ];
+
+    private const PRODUCTOS_RETIRADOS = [
+        'Queque clásico de Vainilla',
+        'Queque clásico de Naranja',
+        'Queque clásico de Limón',
+        'Queque clásico de Coco',
     ];
 
     private const RECETA_BASE = [
@@ -54,6 +57,7 @@ class DatosPruebaQuequesClasicosSeeder extends Seeder
     public function run(): void
     {
         DB::transaction(function (): void {
+            $this->retirarProductosNoUtilizados();
             $insumos = collect();
 
             foreach (self::INSUMOS as $nombre => $datos) {
@@ -74,7 +78,7 @@ class DatosPruebaQuequesClasicosSeeder extends Seeder
                         'Entrada',
                         $faltante,
                         'Carga inicial para pruebas de queques clásicos',
-                        codigoLote: 'PRUEBA-QUEQUE-'.$insumo->id,
+                        codigoLote: 'PRUEBA-QUEQUE-'.$insumo->id.'-'.today()->format('Ymd'),
                         fechaVencimiento: today()->addDays($datos['vencimiento'])->toDateString(),
                     );
                 }
@@ -115,5 +119,30 @@ class DatosPruebaQuequesClasicosSeeder extends Seeder
         });
 
         $this->command?->info('Productos, sabores, recetas e insumos para queques clásicos cargados correctamente.');
+    }
+
+    private function retirarProductosNoUtilizados(): void
+    {
+        foreach (self::PRODUCTOS_RETIRADOS as $nombre) {
+            $producto = Producto::where('nombre', $nombre)->first();
+            if (! $producto) {
+                continue;
+            }
+
+            // Los productos de pedidos guardados se conservan para no alterar el historial.
+            if ($producto->detallesPedido()->exists()) {
+                $producto->update(['estado' => 'inactivo']);
+                continue;
+            }
+
+            $categoriaId = $producto->categoria_id;
+            $producto->insumos()->detach();
+            $producto->delete();
+
+            $categoria = Categoria::find($categoriaId);
+            if ($categoria && ! $categoria->productos()->exists()) {
+                $categoria->delete();
+            }
+        }
     }
 }
